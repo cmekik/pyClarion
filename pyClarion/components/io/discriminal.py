@@ -42,10 +42,10 @@ class Discriminal[D: Nodes, P: DiscriminalParams](Parametric[P]):
 
     def resolve(self, event: Event) -> None:
         match event.action:
-            case DiscriminalSelection(p) | ParamUpdate(p) if p is self:
+            case DiscriminalSelection(p) if p is self:
                 pass
             case _:
-                raise ValueError(f"Unexpected event {event}")
+                super().resolve(event)
 
 
 class DiscriminalSelection[D: Discriminal[Nodes, DiscriminalParams]](Action[D]):

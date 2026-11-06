@@ -41,7 +41,7 @@ class Source[D: Nodes, C: float | UndefinedType](Process[Root]):
             case Input(p) if p is self:
                 pass
             case _:
-                raise ValueError(f"Unexpected event {event}")
+                super().resolve(event)
 
 
 class Input[S: Source[Nodes, float | UndefinedType]](Action[S]):

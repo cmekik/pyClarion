@@ -3,7 +3,7 @@ from collections import deque
 from datetime import timedelta
 from dataclasses import dataclass
 
-from ...events.system import Process, Action, Fluent, Update
+from ...events.system import Process, Action, Event, Update
 from ...knowledge import Root
 from ...numdicts import NumDict
 from ...numdicts.ops.tape import GradientTape
@@ -15,6 +15,13 @@ class Backpropagator(Process[Root]):
     def __init__(self, name: str, root: Root | None = None) -> None:
         super().__init__(name, root)
         self.tapes = deque([], maxlen=self.system.depth)
+
+    def resolve(self, event: Event) -> None:
+        match event.action:
+            case Backpropagation(p) if p is self:
+                pass
+            case _:
+                super().resolve(event)
 
 
 @dataclass(slots=True)

@@ -381,4 +381,7 @@ class Process[R: Root[Child]]:
         
     def resolve(self, event: Event) -> None:
         """Analyze current event and schedule new events as needed."""
+        if not isinstance(event, Event):
+            t = event.__class__.__name__
+            raise TypeError(f"Expected object of type Event, got {t} instead.")
         raise ValueError(f"Unexpected event {event}")

@@ -95,7 +95,7 @@ class RHSPropagation[S: AnyRuleStore](Action[S]):
         self.updates.append(ForwardUpdate(source.rhs_output, output))
 
 
-class AssociativeRuleSystem[R: Rules](Process[Root]):
+class AssociativeRuleNexus[R: Rules](Process[Root]):
 
     store: Final[RuleStore[R]]
 
@@ -139,7 +139,7 @@ class RuleParams(PolytomousParams):
     latency: Param
         
 
-class ActionRuleSystem[R: Rules, P: RuleParams](Process[Root]):
+class ActionRuleNexus[R: Rules, P: RuleParams](Process[Root]):
 
     store: Final[RuleStore[R]]
     selector: Final[Polytomous[R, P]]
@@ -191,7 +191,7 @@ class ActionRuleSystem[R: Rules, P: RuleParams](Process[Root]):
             case ParamUpdate(p) if p in self:
                 pass
             case _:
-                raise ValueError(f"Unexpected event {event}")
+                super().resolve(event)
 
 
 class RuleSelection[S: Polytomous[Rules, RuleParams]](PolytomousSelection[S]):
@@ -204,7 +204,7 @@ class RuleSelection[S: Polytomous[Rules, RuleParams]](PolytomousSelection[S]):
         self.updates.extend(PolytomousSelection(source).updates)
 
 
-class RuleSignaling[S: ActionRuleSystem[Rules, RuleParams]](Action[S]):
+class RuleSignaling[S: ActionRuleNexus[Rules, RuleParams]](Action[S]):
     __slots__ = ()
 
     def __init__(self, source: S) -> None:

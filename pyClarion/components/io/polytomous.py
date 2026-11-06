@@ -67,10 +67,10 @@ class Polytomous[D: Nodes, P: PolytomousParams](Parametric[P]):
 
     def resolve(self, event: Event) -> None:
         match event.action:
-            case PolytomousSelection(p) | ParamUpdate(p) if p is self:
+            case PolytomousSelection(p) if p is self:
                 pass
             case _:
-                raise ValueError(f"Unexpected event {event}")
+                super().resolve(event)
 
 
 class PolytomousSelection[C: Polytomous[Nodes, PolytomousParams]](Action[C]):

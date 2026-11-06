@@ -4,7 +4,7 @@ import logging
 from textwrap import indent
 
 from pyClarion.components.io.pool import Pool, PoolPropagation
-from pyClarion.components.toplevel.rules import ActionRuleSystem, RuleParams, RuleSelection
+from pyClarion.components.toplevel.rules import ActionRuleNexus, RuleParams, RuleSelection
 from pyClarion.components import (Input, Source, PolytomousParams, 
     ChunkStore, BottomUp, TopDown, Accumulator, AccumulatorUpdate, 
     AccumulatorReset, Polytomous, PolytomousSelection)
@@ -12,8 +12,8 @@ from pyClarion.events import (Process, Event, Start, Stop, Action, State,
     Status, Fluent, Transition)
 from pyClarion.knowledge import DataFamily, this, var, rule , Params
 from pyClarion.knowledge import (Root, ParamFamily, BusFamily, Atoms, Buses, 
-    Chunks, Rules, Atom, Bus, get_chunks, Term) 
-from pyClarion.numdicts import Key, NumDict, Dyad
+    Chunks, Rules, Atom, Bus, get_chunks) 
+from pyClarion.numdicts import NumDict, Dyad
 
 
 class Shape(Atoms):
@@ -140,7 +140,7 @@ class RuleAgent(Process[KeySpace]):
     lhs: ChunkStore
     rhs: ChunkStore
     pool: Pool
-    rules: ActionRuleSystem[Rules, RuleParams]
+    rules: ActionRuleNexus[Rules, RuleParams]
     action: Polytomous
 
     @property
@@ -167,7 +167,7 @@ class RuleAgent(Process[KeySpace]):
             self.lhs = ChunkStore(f"{name}.lhs", lhs)
             self.rhs = ChunkStore(f"{name}.rhs", rhs)
             self.pool = Pool(f"{name}.pool", ks.p.pool, dyad_ipt)
-            self.rules = ActionRuleSystem(f"{name}.rules", ks.p.rules, rules)
+            self.rules = ActionRuleNexus(f"{name}.rules", ks.p.rules, rules)
             self.action = Polytomous(f"{name}.action", ks.p.action, dyad_out)
         self.pool <<= self.src
         self.pool <<= self.ctx

@@ -36,7 +36,7 @@ class Parametric[P: Params](Process[Root]):
             case ParamUpdate(p) if p is self:
                 pass
             case _:
-                raise ValueError(f"Unexpected event {event}")
+                super().resolve(event)
 
 
 class ParamUpdate[P: Parametric](Action[P]):

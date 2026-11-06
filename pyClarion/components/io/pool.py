@@ -3,12 +3,15 @@ from typing import Final, Self
 from ..base.backpropagator import Backpropagator, Backpropagation, PushTape
 from ..base.parametric import Parametric
 
-from ...events.system import Action, Process
+from ...events.system import Action, Process, Event
 from ...events.sites import Site, State
 from ...events.updates import ForwardUpdate, BackwardUpdate
 from ...knowledge import Nodes, Params, Param
 from ...numdicts import keyform, NumDict, GradientTape, Key
 from ...numdicts.ops.base import Unary, Aggregator
+
+
+# TODO: Refactor Pool so that gradients can travel back to parameters.
 
 
 class Pool[P: Params, D: Nodes](Parametric[P], Backpropagator):
@@ -44,6 +47,13 @@ class Pool[P: Params, D: Nodes](Parametric[P], Backpropagator):
         with self.params[0].mutable():
             self.params[0][key] = 1.0
         return self
+
+    def resolve(self, event: Event) -> None:
+        match event.action:
+            case PoolPropagation(p) | PoolBackpropagation(p) if p is self:
+                pass
+            case _:
+                super().resolve(event)
 
 
 class PoolPropagation[P: Pool[Params, Nodes]](Action[P]):

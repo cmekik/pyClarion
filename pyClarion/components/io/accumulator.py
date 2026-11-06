@@ -34,7 +34,7 @@ class Accumulator[D: Nodes](Process[Root]):
             case AccumulatorUpdate(p) | AccumulatorReset(p) if p is self:
                 pass
             case _:
-                raise ValueError(f"Unexpected event {event}")
+                super().resolve(event)
 
 
 class AccumulatorUpdate[P: Accumulator](Action[P]):
