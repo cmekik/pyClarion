@@ -1,5 +1,5 @@
 Start model 0x0000 00:00:00.00 000 0
-    Wall time is 0:00:00.010009.
+    Wall time is 0:00:00.002526.
     Welcome to pyClarion!
     This demo presents some more advanced library features.
     It also showcases Clarion's dual-representational structure.
@@ -8,66 +8,66 @@ Start model 0x0000 00:00:00.00 000 0
     A phoneme is detected if the corresponding chunk is retrieved.
     Retrieval involves implicit-explicit knowledge interaction.
     This interaction drives competition among phoneme chunks.
-Presentation model.agent.source 0x0000 00:00:00.01 000 2
-    Wall time is 0:00:00.011952.
+Input model.agent.source 0x0000 00:00:00.00 000 2
+    Wall time is 0:00:00.009746.
     Presenting phoneme c:phonemes:p.
 TopDown model.agent.chunks 0x0000 00:00:00.01 000 3
 BottomUp model.agent.chunks 0x0000 00:00:00.02 000 4
-Retrieval model.agent.ret 0x0000 00:00:01.13 000 5
-    Wall time is 0:00:01.138820.
+Retrieval model.agent.ret 0x0000 00:00:01.15 000 5
+    Wall time is 0:00:01.160296.
     Agent retrieved a phoneme chunk.
     Here is the selection vector:
         NumDict 'c:phonemes:?' c=0.0
             c:phonemes:p   1.0000
     Here is the corresponding activation vector:
         NumDict 'c:phonemes:?' c=0.0
-            c:phonemes:p   0.7807
-            c:phonemes:b   0.7474
-            c:phonemes:k   0.6303
-            c:phonemes:θ   0.6264
-            c:phonemes:d   0.5902
-            c:phonemes:f   0.5896
-            c:phonemes:t   0.5520
-            c:phonemes:v   0.5405
-            c:phonemes:g   0.4913
-            c:phonemes:ʃ   0.3090
-            c:phonemes:m   0.2378
-            c:phonemes:z   0.1938
-            c:phonemes:ð   0.1750
-            c:phonemes:s   0.1536
-            c:phonemes:_   0.1308
-            c:phonemes:ʒ   0.1170
-            c:phonemes:n   0.1143
-Presentation model.agent.source 0x0000 00:00:01.14 000 8
-    Wall time is 0:00:01.147891.
+            c:phonemes:p   0.7566
+            c:phonemes:k   0.7462
+            c:phonemes:f   0.6303
+            c:phonemes:g   0.6165
+            c:phonemes:t   0.5791
+            c:phonemes:b   0.5391
+            c:phonemes:v   0.5201
+            c:phonemes:d   0.4592
+            c:phonemes:θ   0.3897
+            c:phonemes:ð   0.3487
+            c:phonemes:ʃ   0.3170
+            c:phonemes:s   0.2552
+            c:phonemes:ʒ   0.2213
+            c:phonemes:m   0.2058
+            c:phonemes:n   0.1881
+            c:phonemes:z - 0.0732
+            c:phonemes:_ - 0.1670
+Input model.agent.source 0x0000 00:00:01.17 000 8
+    Wall time is 0:00:01.171854.
     Presenting phoneme c:phonemes:ʒ.
-TopDown model.agent.chunks 0x0000 00:00:01.15 000 9
-BottomUp model.agent.chunks 0x0000 00:00:01.15 000 10
-Retrieval model.agent.ret 0x0000 00:00:02.01 000 11
-    Wall time is 0:00:02.015998.
+TopDown model.agent.chunks 0x0000 00:00:01.17 000 9
+BottomUp model.agent.chunks 0x0000 00:00:01.17 000 10
+Retrieval model.agent.ret 0x0000 00:00:02.26 000 11
+    Wall time is 0:00:02.267621.
     Agent retrieved a phoneme chunk.
     Here is the selection vector:
         NumDict 'c:phonemes:?' c=0.0
             c:phonemes:ʒ   1.0000
     Here is the corresponding activation vector:
         NumDict 'c:phonemes:?' c=0.0
-            c:phonemes:ʒ   1.1079
-            c:phonemes:z   0.7802
-            c:phonemes:ʃ   0.7062
-            c:phonemes:v   0.6424
-            c:phonemes:ð   0.5758
-            c:phonemes:g   0.5453
-            c:phonemes:s   0.4820
-            c:phonemes:θ   0.4609
-            c:phonemes:m   0.4326
-            c:phonemes:f   0.3262
-            c:phonemes:b   0.2907
-            c:phonemes:d   0.2513
-            c:phonemes:k   0.2271
-            c:phonemes:t   0.1792
-            c:phonemes:p   0.1775
-            c:phonemes:n   0.1737
-            c:phonemes:_ - 0.1227
-Stop model 0x0000 00:00:02.03 000 13
-    Wall time is 0:00:02.032618.
+            c:phonemes:ʒ   0.8123
+            c:phonemes:ð   0.5268
+            c:phonemes:z   0.5242
+            c:phonemes:ʃ   0.4752
+            c:phonemes:v   0.4691
+            c:phonemes:g   0.4446
+            c:phonemes:d   0.4443
+            c:phonemes:θ   0.4433
+            c:phonemes:s   0.3368
+            c:phonemes:f   0.2998
+            c:phonemes:m   0.2785
+            c:phonemes:n   0.2627
+            c:phonemes:k   0.2002
+            c:phonemes:p   0.1554
+            c:phonemes:t   0.1294
+            c:phonemes:_   0.0568
+            c:phonemes:b   0.0337
+Stop model 0x0000 00:00:02.28 000 13
+    Wall time is 0:00:02.287546.
     Simulation complete.

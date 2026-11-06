@@ -1,48 +1,48 @@
 Start model 0x0000 00:00:00.00 000 0
-    Wall time is 0:00:00.001182.
+    Wall time is 0:00:00.001897.
     Welcome to pyClarion!
     This model demonstrates many core features of the library.
     The model simulates multiple-choice item responses.
     Each item is displayed until a response is received.
     Responses are generated stochastically from option activations.
-Presentation model.agent.source 0x0000 00:00:00.02 000 2
-    Wall time is 0:00:00.029476.
+Input model.agent.source 0x0000 00:00:00.01 000 2
+    Wall time is 0:00:00.011054.
     Presenting item 0.
     Here is the stimulus vector.
         NumDict 'd:options:?' c=0.0
-            d:options:a -1.0
-Response model.agent.choice 0x0000 00:00:01.93 000 3
-    Wall time is 0:00:01.938513.
+            d:options:a - 1.0000
+Retrieval model.agent.choice 0x0000 00:00:02.00 000 3
+    Wall time is 0:00:02.003947.
     Agent successfully selected an option.
     Here is the selection vector:
         NumDict 'd:options:?' c=0.0
-            d:options:nil 1.0
+            d:options:_   1.0000
     Here is the corresponding activation vector:
         NumDict 'd:options:?' c=0.0
-            d:options:nil 0.15747889502482273
-            d:options:a   -1.0546466392490232
-            d:options:b   0.03503734775576319
-            d:options:c   0.019675659208521046
-            d:options:d   -0.02812168597370703
-Presentation model.agent.source 0x0000 00:00:01.97 000 6
-    Wall time is 0:00:01.976762.
+            d:options:_   0.1093
+            d:options:a - 1.0423
+            d:options:b - 0.0235
+            d:options:c - 0.1295
+            d:options:d - 0.0205
+Input model.agent.source 0x0000 00:00:02.01 000 6
+    Wall time is 0:00:02.015523.
     Presenting item 1.
     Here is the stimulus vector.
         NumDict 'd:options:?' c=0.0
-            d:options:c 0.3
-Response model.agent.choice 0x0000 00:00:03.55 000 7
-    Wall time is 0:00:03.557183.
+            d:options:c   0.3000
+Retrieval model.agent.choice 0x0000 00:00:03.38 000 7
+    Wall time is 0:00:03.389146.
     Agent successfully selected an option.
     Here is the selection vector:
         NumDict 'd:options:?' c=0.0
-            d:options:c 1.0
+            d:options:c   1.0000
     Here is the corresponding activation vector:
         NumDict 'd:options:?' c=0.0
-            d:options:nil -0.14595265784069897
-            d:options:a   0.027351453998109006
-            d:options:b   0.04209879145666029
-            d:options:c   0.3709652752700103
-            d:options:d   -0.20415124947624796
-Stop model 0x0000 00:00:03.56 000 9
-    Wall time is 0:00:03.568286.
+            d:options:_   0.0875
+            d:options:a - 0.1262
+            d:options:b   0.0384
+            d:options:c   0.5335
+            d:options:d - 0.1261
+Stop model 0x0000 00:00:03.39 000 9
+    Wall time is 0:00:03.394076.
     Simulation complete.

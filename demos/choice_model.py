@@ -160,7 +160,7 @@ class ChoiceModel(Process[KeySpace]):
             case Transition(p, ModelStatus.ITEM) if p is self:
                 item = self.items[self.item]
                 self.system.schedule(Input(self.agent.stimulus, item))
-            case Retrieval(p) if p is self.agent.stimulus:
+            case Input(p) if p is self.agent.stimulus:
                 self._log(self._input_report(event))
                 self.agent.resolve(event)
             case Retrieval(p) if p is self.agent.response:
