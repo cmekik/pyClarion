@@ -96,7 +96,7 @@ class Parameters(ParamFamily):
     """The family of model parameters"""
     retrieval: RetrievalParams
 
-class ModelKeySpace(Root):
+class KeySpace(Root):
     """The complete model keyspace"""
     b: Layout
     d: Implicit
@@ -282,19 +282,14 @@ class ModelKeySpace(Root):
             )
 
 
-class Presentation[P: Source](Input[P]):
-    """A simulated stimulus presentation."""
-    pass
-
-
-class Agent(Process[ModelKeySpace]):
+class Agent(Process[KeySpace]):
     """A simulated participant."""
 
     source: Source[Phonemes, float]
     chunks: ChunkStore[Phonemes]
     ret: Polytomous[Phonemes, RetrievalParams]
 
-    def __init__(self, name: str, root: ModelKeySpace | None = None) -> None:
+    def __init__(self, name: str, root: KeySpace | None = None) -> None:
         super().__init__(name, root)
         c = self.system.root.c
         p = self.system.root.p
@@ -311,11 +306,11 @@ class Agent(Process[ModelKeySpace]):
             case Status.FREE:
                 self.resolve_free(event)
             case _:
-                raise ValueError(f"Unexpected event {event}")
+                super().resolve(event)
 
     def resolve_free(self, event: Event) -> None:
         match event.action:
-            case Presentation(p) if p is self.source:
+            case Input(p) if p is self.source:
                 self.system.schedule(TopDown(self.chunks))
             case TopDown(p) if p is self.chunks:
                 self.system.schedule(BottomUp(self.chunks))
@@ -324,7 +319,7 @@ class Agent(Process[ModelKeySpace]):
                 self.system.schedule(Retrieval(self.ret))
                 logging.info(event.describe())
             case _:
-                raise ValueError(f"Unexpected event {event}")
+                super().resolve(event)
 
 
 class ModelStatus(Fluent):
@@ -335,7 +330,7 @@ class ModelStatus(Fluent):
     """
     ITEM = enum.auto()
 
-class Model(Process[ModelKeySpace]):
+class Model(Process[KeySpace]):
     """
     A simulated task environment.
 
@@ -347,7 +342,7 @@ class Model(Process[ModelKeySpace]):
 
     def __init__(self, 
         name: str, 
-        root: ModelKeySpace, 
+        root: KeySpace, 
         stimuli: list[Chunk]
     ) -> None:
         super().__init__(name, root)
@@ -364,7 +359,7 @@ class Model(Process[ModelKeySpace]):
             case ModelStatus.ITEM:
                 self.resolve_item(event)
             case _:
-                raise ValueError(f"Unexpected event {event}")
+                super().resolve(event)
 
     def resolve_free(self, event: Event) -> None:
         match event.action:
@@ -377,7 +372,7 @@ class Model(Process[ModelKeySpace]):
                 self._log(self._stop_report(event))
                 return
             case _:
-                raise ValueError(f"Unexpected event {event}")
+                super().resolve(event)
         if self.item < len(self.items):
             self.system.schedule(Transition(self, ModelStatus.ITEM))
         else:
@@ -389,9 +384,9 @@ class Model(Process[ModelKeySpace]):
             case Transition(p, ModelStatus.ITEM) if p is self:
                 item = self.items[self.item]
                 source = self.agent.source
-                self.system.schedule(Presentation(source, {item: 1.0}))
-            case Presentation(p) if p is self.agent.source:
-                self._log(self._presentation_report(event))
+                self.system.schedule(Input(source, {item: 1.0}))
+            case Input(p) if p is self.agent.source:
+                self._log(self._input_report(event))
                 self.agent.resolve(event)
             case Retrieval(p) if p is self.agent.ret:
                 self._log(self._retrieval_report(event))
@@ -399,7 +394,7 @@ class Model(Process[ModelKeySpace]):
             case Action(p) if p in self.agent:
                 self.agent.resolve(event)
             case _:
-                raise ValueError(f"Unexpected event {event}")
+                super().resolve(event)
 
     def _log(self, message: str) -> None:
         logging.info(message)
@@ -425,7 +420,7 @@ class Model(Process[ModelKeySpace]):
         message = "\n".join([head, indent(tail, "    ")])
         return message
 
-    def _presentation_report(self, event: Event[Presentation]) -> str:
+    def _input_report(self, event: Event[Input]) -> str:
         item = self.item
         head = self._event_report(event)
         tail = f"Presenting phoneme {~self.items[item]}."
@@ -453,7 +448,7 @@ class Model(Process[ModelKeySpace]):
 
 def main() -> None:
     """Initialize a choice model instance and run it on a small item set."""
-    ks = ModelKeySpace()
+    ks = KeySpace()
     ks.p.retrieval.sd.init_val = 1e-1
     ks.p.retrieval.offset.init_val = .2
     ks.p.retrieval.scale.init_val = 2

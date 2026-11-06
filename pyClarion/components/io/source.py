@@ -23,7 +23,7 @@ class Source[D: Nodes, C: float | UndefinedType](Process[Root]):
 
     d: Final[D]
 
-    output: Site[C] = Site()
+    output: Site = Site()
 
     def __init__(self, name: str, d: D, *, c: C = 0.0) -> None:
         if isinstance(d, Dyad):

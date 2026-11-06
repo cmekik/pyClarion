@@ -196,7 +196,7 @@ class RuleAgent(Process[KeySpace]):
             case Action(p) if p is self.rules or p in self.rules:
                 self.rules.resolve(event)
             case _:
-                raise ValueError(f"Unexpected event {event}")
+                super().resolve(event)
 
 
 class ModelStatus(Fluent):
@@ -243,7 +243,7 @@ class RuleModel(Process[KeySpace]):
             case Stop(p) if p is self:
                 return
             case _:
-                raise ValueError(f"Unexpected event {event}")  
+                super().resolve(event) 
         if self.item < len(self.items):
             action = Transition(self, ModelStatus.ITEM)
         else:
@@ -278,7 +278,7 @@ class RuleModel(Process[KeySpace]):
             case Action(p) if p is self.agent or p in self.agent:
                 self.agent.resolve(event)
             case _:
-                raise ValueError(f"Unexpected event {event}")
+                super().resolve(event)
 
     def _log(self, message: str) -> None:
         logging.info(message)

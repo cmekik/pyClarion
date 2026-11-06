@@ -31,54 +31,29 @@ class Options(Atoms):
     c: Atom
     d: Atom    
 
+
 class Domain(AtomFamily):
     """Keyspace family housing all semantic simulation data."""
     options: Options
+
 
 class Params(ParamFamily):
     """Keyspace family housing all simulation parameters."""
     response: RetrievalParams
 
-class ModelKeySpace(Root):
+
+class KeySpace(Root):
     """Choice model root keyspace."""
     d: Domain
     p: Params
-
-
-######################
-# Action Definitions #
-######################
-
-class Response[P: Polytomous[Any, RetrievalParams]](Retrieval[P]):
-    """
-    A simulated item response.
-    
-    The response is stochastically selected via a competition with noisy 
-    activations. The duration of the response process is determined by the 
-    following latency equation, where a* is the activation of the maximally 
-    activated element: 
-        latency = offset + scale * exp(-a*) 
-    """
-    pass
-
-
-class Presentation[P: Source](Input[P]):
-    """
-    A simulated item presentation.
-    
-    The presentation is modeled as an Input instance. Its duration is determined 
-    by an exponential distribution representing display latencies. 
-    """
-    def __init__(self, source: P, data: dict[Atom, float], rate: float) -> None:
-        super().__init__(source, data)
-        self.duration = timedelta(seconds=random.expovariate(rate))
 
 
 #####################
 # Agent Definitions #
 #####################
 
-class ChoiceAgent(Process[ModelKeySpace]):
+
+class ChoiceAgent(Process[KeySpace]):
     """
     A simulated respondent.
 
@@ -88,7 +63,7 @@ class ChoiceAgent(Process[ModelKeySpace]):
     stimulus: Source[Options, float]
     response: Polytomous[Options, RetrievalParams]
 
-    def __init__(self, name: str, root: ModelKeySpace | None = None) -> None:
+    def __init__(self, name: str, root: KeySpace | None = None) -> None:
         super().__init__(name, root)
         d, p = self.system.root.d, self.system.root.p
         with self:
@@ -104,10 +79,10 @@ class ChoiceAgent(Process[ModelKeySpace]):
         ValueError.
         """
         match event.action:
-            case Presentation(p) if p is self.stimulus:
-                self.system.schedule(Response(self.response))
+            case Input(p) if p is self.stimulus:
+                self.system.schedule(Retrieval(self.response))
             case _:
-                raise ValueError(f"Unexpected event {event}")
+                super().resolve(event)
 
 
 ################################
@@ -122,7 +97,8 @@ class ModelStatus(Fluent):
     """
     ITEM = enum.auto()
 
-class ChoiceModel(Process[ModelKeySpace]):
+
+class ChoiceModel(Process[KeySpace]):
     """
     A simulated task environment.
 
@@ -134,7 +110,7 @@ class ChoiceModel(Process[ModelKeySpace]):
 
     def __init__(self, 
         name: str, 
-        root: ModelKeySpace, 
+        root: KeySpace, 
         stimuli: list[dict[Atom, float]]
     ) -> None:
         super().__init__(name, root)
@@ -172,7 +148,7 @@ class ChoiceModel(Process[ModelKeySpace]):
                 self._log(self._stop_report(event))
                 return
             case _:
-                raise ValueError(f"Unexpected event {event}")
+                super().resolve(event)
         if self.item < len(self.items):
             self.system.schedule(Transition(self, ModelStatus.ITEM))
         else:
@@ -183,16 +159,15 @@ class ChoiceModel(Process[ModelKeySpace]):
         match event.action:
             case Transition(p, ModelStatus.ITEM) if p is self:
                 item = self.items[self.item]
-                self.system.schedule(
-                    Presentation(self.agent.stimulus, item, rate=30))
-            case Presentation(p) if p is self.agent.stimulus:
-                self._log(self._presentation_report(event))
+                self.system.schedule(Input(self.agent.stimulus, item))
+            case Retrieval(p) if p is self.agent.stimulus:
+                self._log(self._input_report(event))
                 self.agent.resolve(event)
-            case Response(p) if p is self.agent.response:
-                self._log(self._response_report(event))
+            case Retrieval(p) if p is self.agent.response:
+                self._log(self._retrieval_report(event))
                 self.system.schedule(Transition(self, Status.FREE))
             case _:
-                raise ValueError(f"Unexpected event {event}")
+                super().resolve(event)
 
     def _log(self, message: str) -> None:
         logging.info(message)
@@ -215,7 +190,7 @@ class ChoiceModel(Process[ModelKeySpace]):
         message = "\n".join([head, indent(tail, "    ")])
         return message
 
-    def _presentation_report(self, event: Event[Presentation]) -> str:
+    def _input_report(self, event: Event[Input]) -> str:
         item = self.item
         stimulus = str(self.agent.stimulus.output[0])
         head = self._event_report(event)
@@ -226,7 +201,7 @@ class ChoiceModel(Process[ModelKeySpace]):
         message = "\n".join([head, indent(tail, "    ")])
         return message
 
-    def _response_report(self, event: Event[Response]) -> str:
+    def _retrieval_report(self, event: Event[Retrieval]) -> str:
         choice = str(self.agent.response.output[0])
         sample = str(self.agent.response.sample[0])
         head = self._event_report(event)
@@ -252,7 +227,7 @@ class ChoiceModel(Process[ModelKeySpace]):
 
 def main() -> None:
     """Initialize a choice model instance and run it on a small item set."""
-    ks = ModelKeySpace()
+    ks = KeySpace()
     ks.p.response.sd.init_val = 1e-1
     ks.p.response.offset.init_val = .2
     ks.p.response.scale.init_val = 2
