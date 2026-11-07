@@ -1,73 +1,68 @@
 Start model 0x0000 00:00:00.00 000 0
-    Wall time is 0:00:00.002526.
     Welcome to pyClarion!
-    This demo presents some more advanced library features.
-    It also showcases Clarion's dual-representational structure.
-    The model simulates phoneme detection.
-    Phonemes are encoded using features from Miller & Nicely (1955).
-    A phoneme is detected if the corresponding chunk is retrieved.
-    Retrieval involves implicit-explicit knowledge interaction.
-    This interaction drives competition among phoneme chunks.
-Input model.agent.source 0x0000 00:00:00.00 000 2
-    Wall time is 0:00:00.009746.
-    Presenting phoneme c:phonemes:p.
-TopDown model.agent.chunks 0x0000 00:00:00.01 000 3
-BottomUp model.agent.chunks 0x0000 00:00:00.02 000 4
-Retrieval model.agent.ret 0x0000 00:00:01.15 000 5
-    Wall time is 0:00:01.160296.
+    This demo presents some more advanced library features. It also
+    showcases Clarion's dual-representational structure. The model
+    simulates phoneme detection. Phonemes are encoded using features from
+    Miller & Nicely (1955). A phoneme is detected if the corresponding
+    chunk is retrieved. Retrieval involves implicit-explicit knowledge
+    interaction. This interaction drives competition among phoneme chunks.
+Start model.env 0x0000 00:00:00.00 000 1
+Transition model.env 0x0000 00:00:00.01 000 2
+    model.env -> TaskStatus.ACTIVE.
+Input model.env.agent.source 0x0000 00:00:00.02 000 3
+    Presenting the following input state.
+    NumDict 'c:phonemes:?' c=0.0
+        c:phonemes:p   1.0000
+TopDown model.env.agent.chunks 0x0000 00:00:00.02 000 4
+BottomUp model.env.agent.chunks 0x0000 00:00:00.02 000 5
+Retrieval model.env.agent.ret 0x0000 00:00:01.23 000 6
     Agent retrieved a phoneme chunk.
     Here is the selection vector:
         NumDict 'c:phonemes:?' c=0.0
             c:phonemes:p   1.0000
     Here is the corresponding activation vector:
         NumDict 'c:phonemes:?' c=0.0
-            c:phonemes:p   0.7566
-            c:phonemes:k   0.7462
-            c:phonemes:f   0.6303
-            c:phonemes:g   0.6165
-            c:phonemes:t   0.5791
-            c:phonemes:b   0.5391
-            c:phonemes:v   0.5201
-            c:phonemes:d   0.4592
-            c:phonemes:θ   0.3897
-            c:phonemes:ð   0.3487
-            c:phonemes:ʃ   0.3170
-            c:phonemes:s   0.2552
-            c:phonemes:ʒ   0.2213
-            c:phonemes:m   0.2058
-            c:phonemes:n   0.1881
-            c:phonemes:z - 0.0732
-            c:phonemes:_ - 0.1670
-Input model.agent.source 0x0000 00:00:01.17 000 8
-    Wall time is 0:00:01.171854.
-    Presenting phoneme c:phonemes:ʒ.
-TopDown model.agent.chunks 0x0000 00:00:01.17 000 9
-BottomUp model.agent.chunks 0x0000 00:00:01.17 000 10
-Retrieval model.agent.ret 0x0000 00:00:02.26 000 11
-    Wall time is 0:00:02.267621.
+            c:phonemes:p   0.6806
+            c:phonemes:b   0.6441
+            c:phonemes:t   0.5709
+            c:phonemes:k   0.5617
+            c:phonemes:f   0.5469
+            c:phonemes:d   0.4541
+            c:phonemes:θ   0.3520
+            c:phonemes:ʃ   0.3489
+            c:phonemes:s   0.3442
+            c:phonemes:ʒ   0.3069
+            Omitted 7 additional entries.
+Transition model.env 0x0000 00:00:01.23 000 7
+    model.env -> Status.FREE.
+Transition model.env 0x0000 00:00:01.24 000 8
+    model.env -> TaskStatus.ACTIVE.
+Input model.env.agent.source 0x0000 00:00:01.24 000 9
+    Presenting the following input state.
+    NumDict 'c:phonemes:?' c=0.0
+        c:phonemes:ʒ   1.0000
+TopDown model.env.agent.chunks 0x0000 00:00:01.25 000 10
+BottomUp model.env.agent.chunks 0x0000 00:00:01.26 000 11
+Retrieval model.env.agent.ret 0x0000 00:00:02.38 000 12
     Agent retrieved a phoneme chunk.
     Here is the selection vector:
         NumDict 'c:phonemes:?' c=0.0
-            c:phonemes:ʒ   1.0000
+            c:phonemes:z   1.0000
     Here is the corresponding activation vector:
         NumDict 'c:phonemes:?' c=0.0
-            c:phonemes:ʒ   0.8123
-            c:phonemes:ð   0.5268
-            c:phonemes:z   0.5242
-            c:phonemes:ʃ   0.4752
-            c:phonemes:v   0.4691
-            c:phonemes:g   0.4446
-            c:phonemes:d   0.4443
-            c:phonemes:θ   0.4433
-            c:phonemes:s   0.3368
-            c:phonemes:f   0.2998
-            c:phonemes:m   0.2785
-            c:phonemes:n   0.2627
-            c:phonemes:k   0.2002
-            c:phonemes:p   0.1554
-            c:phonemes:t   0.1294
-            c:phonemes:_   0.0568
-            c:phonemes:b   0.0337
-Stop model 0x0000 00:00:02.28 000 13
-    Wall time is 0:00:02.287546.
-    Simulation complete.
+            c:phonemes:z   0.7718
+            c:phonemes:ʒ   0.7479
+            c:phonemes:ʃ   0.6335
+            c:phonemes:v   0.6297
+            c:phonemes:ð   0.6238
+            c:phonemes:s   0.5395
+            c:phonemes:g   0.5032
+            c:phonemes:θ   0.4584
+            c:phonemes:m   0.4028
+            c:phonemes:d   0.3720
+            Omitted 7 additional entries.
+Transition model.env 0x0000 00:00:02.38 000 13
+    model.env -> Status.FREE.
+Stop model.env 0x0000 00:00:02.38 000 14
+Stop model 0x0000 00:00:02.39 000 15
+    Simulation complete

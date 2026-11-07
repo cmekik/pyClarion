@@ -80,15 +80,15 @@ class Action[P: Process]:
 @final
 class Start[P: Process](Action[P]):
     __slots__ = ()
-    def __init__(self, source: P, fluent: Fluent | None = None) -> None:
-        super().__init__(source, fluent=fluent)
+    def __init__(self, source: P) -> None:
+        super().__init__(source)
 
 
 @final
 class Stop[P: Process](Action[P]):
     __slots__ = ()
-    def __init__(self, source: P, fluent: Fluent | None = None) -> None:
-        super().__init__(source, fluent=fluent)
+    def __init__(self, source: P) -> None:
+        super().__init__(source)
 
 @final
 class Transition[P: Process](Action[P]):
@@ -381,7 +381,4 @@ class Process[R: Root[Child]]:
         
     def resolve(self, event: Event) -> None:
         """Analyze current event and schedule new events as needed."""
-        if not isinstance(event, Event):
-            t = event.__class__.__name__
-            raise TypeError(f"Expected object of type Event, got {t} instead.")
         raise ValueError(f"Unexpected event {event}")

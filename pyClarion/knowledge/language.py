@@ -362,6 +362,10 @@ class Compounds[C: Compound](Sort[C]):
     
     def __exit__(self, exc_type, exc_value, traceback):
         COMPOUNDS.reset(self.__tokens_.pop())
+        # Try to access every required member and crash if any are missing
+        for c in self._required_:
+            if c not in self._members_:
+                raise RuntimeError(f"Required member {c} is undefined.")
 
 
 class CompoundFamily(Family[Compounds[Compound]]):

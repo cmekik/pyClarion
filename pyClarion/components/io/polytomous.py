@@ -57,14 +57,6 @@ class Polytomous[D: Nodes, P: PolytomousParams](Parametric[P]):
             case s:
                 return keyform(s, -1)
 
-    def poll(self) -> list[Term] | list[Dyad[Bus, Term]]:
-        """Return a symbolic representation of current decision."""
-        d = self.output[0].argmax(by=self.by)
-        choices = []
-        for v in d.values():
-            choices.append(crawl(self.system.root, v))
-        return choices
-
     def resolve(self, event: Event) -> None:
         match event.action:
             case PolytomousSelection(p) if p is self:
