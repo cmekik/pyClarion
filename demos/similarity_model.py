@@ -287,7 +287,7 @@ class KeySpace(Root):
                 main.wm ** (
                     voicing.yes, 
                     nasality.yes, 
-                    affrication.yes, 
+                    affrication.no, 
                     duration.short, 
                     place.front
                 )
@@ -297,7 +297,7 @@ class KeySpace(Root):
                 main.wm ** (
                     voicing.yes, 
                     nasality.yes, 
-                    affrication.yes, 
+                    affrication.no, 
                     duration.short, 
                     place.middle
                 )

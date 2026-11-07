@@ -7,74 +7,74 @@ Start model 0x0000 00:00:00.00 000 0
     chunk is retrieved. Retrieval involves implicit-explicit knowledge
     interaction. This interaction drives competition among phoneme chunks.
 Start model.env 0x0000 00:00:00.00 000 1
-Transition model.env 0x0000 00:00:00.00 000 2
+Transition model.env 0x0000 00:00:00.01 000 2
     model.env -> TaskStatus.ACTIVE.
-Input model.env.agent.source 0x0000 00:00:00.01 000 3
+Input model.env.agent.source 0x0000 00:00:00.02 000 3
     Presenting the following input state.
     NumDict 'c:phonemes:?' c=0.0
         c:phonemes:p   1.0000
-TopDown model.env.agent.chunks 0x0000 00:00:00.01 000 4
+TopDown model.env.agent.chunks 0x0000 00:00:00.02 000 4
 BottomUp model.env.agent.chunks 0x0000 00:00:00.02 000 5
-Retrieval model.env.agent.ret 0x0000 00:00:01.12 000 6
+Retrieval model.env.agent.ret 0x0000 00:00:01.15 000 6
     Agent retrieved a phoneme chunk.
     Here is the selection vector:
         NumDict 'c:phonemes:?' c=0.0
             c:phonemes:p   1.0000
     Here is the corresponding activation vector:
         NumDict 'c:phonemes:?' c=0.0
-            c:phonemes:p   0.7979
-            c:phonemes:f   0.6638
-            c:phonemes:k   0.6542
-            c:phonemes:d   0.5969
-            c:phonemes:g   0.5500
-            c:phonemes:t   0.5360
-            c:phonemes:s   0.4298
-            c:phonemes:m   0.4297
-            c:phonemes:b   0.4275
-            c:phonemes:v   0.4113
-            c:phonemes:θ   0.4078
-            c:phonemes:ð   0.3893
-            c:phonemes:ʃ   0.2143
-            c:phonemes:ʒ   0.1836
-            c:phonemes:n   0.1507
-            c:phonemes:_   0.0213
-            c:phonemes:z - 0.0109
-Transition model.env 0x0000 00:00:01.14 000 7
+            c:phonemes:p   0.7726
+            c:phonemes:b   0.6122
+            c:phonemes:m   0.5756
+            c:phonemes:k   0.5470
+            c:phonemes:v   0.5214
+            c:phonemes:f   0.4950
+            c:phonemes:g   0.4949
+            c:phonemes:d   0.4248
+            c:phonemes:θ   0.4200
+            c:phonemes:t   0.4175
+            c:phonemes:z   0.2712
+            c:phonemes:ʃ   0.2591
+            c:phonemes:ð   0.2197
+            c:phonemes:s   0.1874
+            c:phonemes:ʒ   0.1549
+            c:phonemes:n   0.1486
+            c:phonemes:_   0.0056
+Transition model.env 0x0000 00:00:01.15 000 7
     model.env -> Status.FREE.
-Transition model.env 0x0000 00:00:01.14 000 8
+Transition model.env 0x0000 00:00:01.15 000 8
     model.env -> TaskStatus.ACTIVE.
 Input model.env.agent.source 0x0000 00:00:01.15 000 9
     Presenting the following input state.
     NumDict 'c:phonemes:?' c=0.0
         c:phonemes:ʒ   1.0000
 TopDown model.env.agent.chunks 0x0000 00:00:01.15 000 10
-BottomUp model.env.agent.chunks 0x0000 00:00:01.16 000 11
-Retrieval model.env.agent.ret 0x0000 00:00:02.28 000 12
+BottomUp model.env.agent.chunks 0x0000 00:00:01.15 000 11
+Retrieval model.env.agent.ret 0x0000 00:00:02.31 000 12
     Agent retrieved a phoneme chunk.
     Here is the selection vector:
         NumDict 'c:phonemes:?' c=0.0
             c:phonemes:ʒ   1.0000
     Here is the corresponding activation vector:
         NumDict 'c:phonemes:?' c=0.0
-            c:phonemes:ʒ   0.7689
-            c:phonemes:ʃ   0.6382
-            c:phonemes:ð   0.5870
-            c:phonemes:z   0.5752
-            c:phonemes:g   0.5031
-            c:phonemes:v   0.4870
-            c:phonemes:θ   0.3990
-            c:phonemes:d   0.3769
-            c:phonemes:s   0.3575
-            c:phonemes:f   0.3087
-            c:phonemes:t   0.2977
-            c:phonemes:k   0.2851
-            c:phonemes:n   0.2564
-            c:phonemes:p   0.2323
-            c:phonemes:m   0.1462
-            c:phonemes:b   0.1369
-            c:phonemes:_ - 0.1374
-Transition model.env 0x0000 00:00:02.29 000 13
+            c:phonemes:ʒ   0.7368
+            c:phonemes:z   0.6783
+            c:phonemes:ʃ   0.6173
+            c:phonemes:g   0.5158
+            c:phonemes:s   0.4878
+            c:phonemes:v   0.4793
+            c:phonemes:ð   0.4448
+            c:phonemes:k   0.3877
+            c:phonemes:f   0.3824
+            c:phonemes:d   0.3760
+            c:phonemes:b   0.3552
+            c:phonemes:θ   0.3185
+            c:phonemes:t   0.2952
+            c:phonemes:n   0.2241
+            c:phonemes:p   0.1843
+            c:phonemes:m   0.1504
+            c:phonemes:_   0.0264
+Transition model.env 0x0000 00:00:02.31 000 13
     model.env -> Status.FREE.
-Stop model.env 0x0000 00:00:02.29 000 14
-Stop model 0x0000 00:00:02.30 000 15
+Stop model.env 0x0000 00:00:02.32 000 14
+Stop model 0x0000 00:00:02.32 000 15
     Simulation complete

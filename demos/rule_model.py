@@ -172,14 +172,6 @@ class Agent(Process[KeySpace]):
     action: Final[Polytomous]
     dispatch: Final[Dispatch]
 
-    @property
-    def input(self) -> State:
-        return self.lhs.input_bu
-
-    @input.setter
-    def input(self, state: State) -> None:
-        self.lhs.input_bu = state
-
     def __init__(self, name: str, root: KeySpace | None = None) -> None:
         if root is None:
             root = KeySpace()
