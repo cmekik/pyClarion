@@ -1,0 +1,491 @@
+Start model 0x0000 00:00:00.00 000 0
+    Welcome to pyClarion!
+    This demo showcases pyClarion's symbolic rule authoring and processing
+    capabilities. The model runs dimension- and value-oriented match
+    queries, where data in WM is matched to targets in a goal structure
+    (GS). PyClarion can represent production rules with up to one
+    variable. Under the hood, rules are compiled into localist networks
+    linking feature, chunk, and rule nodes. Variable bindings are captured
+    via instantiation, and rule selection is driven by partial matches,
+    via bottom-up and top-down activations. See Mekik & Sun (2026) for
+    further discussion.
+Start model.env 0x0000 00:00:00.00 000 1
+Transition model.env 0x0000 00:00:00.00 000 2
+    model.env -> TaskStatus.ACTIVE.
+Input model.env.agent.src 0x0000 00:00:00.00 000 3
+    Presenting the following input state.
+    NumDict '(b,d):(main,?):(?,?)' c=0.0
+        (b,d):(main,match):(gs,by_dim)   1.0000
+        (b,d):(main,shape):(gs,circle)   1.0000
+        (b,d):(main,shape):(gs,square)   1.0000
+        (b,d):(main,color):(gs,green)    1.0000
+        (b,d):(main,shape):(wm,circle)   1.0000
+        (b,d):(main,color):(wm,green)    1.0000
+Start model.env.agent 0x0000 00:00:00.01 000 4
+Transition model.env.agent 0x0000 00:00:00.01 000 5
+    model.env.agent -> AgentStatus.ACTIVE.
+PoolPropagation model.env.agent.pool 0x0000 00:00:00.01 000 6
+BottomUp model.env.agent.lhs 0x0000 00:00:00.01 000 7
+Start model.env.agent.rules 0x0000 00:00:00.02 000 8
+LHSPropagation model.env.agent.rules.store 0x0000 00:00:00.02 000 9
+RuleSelection model.env.agent.rules.selector 0x0000 00:00:00.03 000 10
+    Agent selected an action rule.
+    Here is the selection vector:
+        NumDict 'd:rules:?' c=0.0
+            d:rules:dim_match_found_color_green   1.0000
+    Here is the corresponding activation vector:
+        NumDict 'd:rules:?' c=0.0
+            d:rules:dim_match_found_color_green      0.5340
+            d:rules:dim_match_found_shape_circle     0.5330
+            d:rules:dim_match_false_color            0.4344
+            d:rules:dim_match_false_shape            0.4329
+            d:rules:dim_match_true                   0.3830
+            d:rules:val_match_found_shape_circle     0.3574
+            d:rules:dim_match_found_shape_square     0.3561
+            d:rules:val_match_found_color_green      0.3553
+            d:rules:dim_match_false_match            0.2772
+            d:rules:val_match_false_match_by_dim     0.2767
+            Omitted 55 additional entries.
+RuleSignaling model.env.agent.rules 0x0000 00:00:00.05 000 11
+RHSPropagation model.env.agent.rules.store 0x0000 00:00:00.05 000 12
+Stop model.env.agent.rules 0x0000 00:00:00.05 000 13
+AccumulatorUpdate model.env.agent.ctx 0x0000 00:00:00.06 000 14
+TopDown model.env.agent.rhs 0x0000 00:00:00.07 000 15
+PolytomousSelection model.env.agent.action 0x0000 00:00:00.07 000 16
+    Agent selected an action.
+    Here is the selection vector:
+        NumDict '(b,d):(main,eval):(wm,?)' c=0.0
+            (b,d):(main,eval):(wm,_)   1.0000
+    Here is the corresponding activation vector:
+        NumDict '(b,d):(main,eval):(wm,?)' c=0.0
+            (b,d):(main,eval):(wm,_)       1.0015
+            (b,d):(main,eval):(wm,true)    0.0002
+            (b,d):(main,eval):(wm,false) - 0.0002
+Poll model.env.agent.dispatch 0x0000 00:00:00.09 000 17
+Transition model.env.agent 0x0000 00:00:00.09 000 18
+    model.env.agent -> AgentStatus.ACTIVE.
+PoolPropagation model.env.agent.pool 0x0000 00:00:00.09 000 19
+BottomUp model.env.agent.lhs 0x0000 00:00:00.09 000 20
+Start model.env.agent.rules 0x0000 00:00:00.09 000 21
+LHSPropagation model.env.agent.rules.store 0x0000 00:00:00.09 000 22
+RuleSelection model.env.agent.rules.selector 0x0000 00:00:00.11 000 23
+    Agent selected an action rule.
+    Here is the selection vector:
+        NumDict 'd:rules:?' c=0.0
+            d:rules:dim_match_found_shape_circle   1.0000
+    Here is the corresponding activation vector:
+        NumDict 'd:rules:?' c=0.0
+            d:rules:dim_match_found_shape_circle     0.5348
+            d:rules:dim_match_false_shape            0.4333
+            d:rules:dim_match_true                   0.3811
+            d:rules:dim_match_found_shape_square     0.3569
+            d:rules:dim_match_found_color_green      0.3563
+            d:rules:val_match_found_shape_circle     0.3562
+            d:rules:val_match_found_color_green      0.3549
+            d:rules:val_match_false_match_by_dim     0.2771
+            d:rules:dim_match_false_match            0.2759
+            d:rules:val_match_false_shape_circle     0.2188
+            Omitted 55 additional entries.
+RuleSignaling model.env.agent.rules 0x0000 00:00:00.11 000 24
+RHSPropagation model.env.agent.rules.store 0x0000 00:00:00.12 000 25
+Stop model.env.agent.rules 0x0000 00:00:00.12 000 26
+AccumulatorUpdate model.env.agent.ctx 0x0000 00:00:00.12 000 27
+TopDown model.env.agent.rhs 0x0000 00:00:00.13 000 28
+PolytomousSelection model.env.agent.action 0x0000 00:00:00.14 000 29
+    Agent selected an action.
+    Here is the selection vector:
+        NumDict '(b,d):(main,eval):(wm,?)' c=0.0
+            (b,d):(main,eval):(wm,_)   1.0000
+    Here is the corresponding activation vector:
+        NumDict '(b,d):(main,eval):(wm,?)' c=0.0
+            (b,d):(main,eval):(wm,_)       0.9985
+            (b,d):(main,eval):(wm,true)    0.0009
+            (b,d):(main,eval):(wm,false) - 0.0003
+Poll model.env.agent.dispatch 0x0000 00:00:00.14 000 30
+Transition model.env.agent 0x0000 00:00:00.14 000 31
+    model.env.agent -> AgentStatus.ACTIVE.
+PoolPropagation model.env.agent.pool 0x0000 00:00:00.14 000 32
+BottomUp model.env.agent.lhs 0x0000 00:00:00.15 000 33
+Start model.env.agent.rules 0x0000 00:00:00.15 000 34
+LHSPropagation model.env.agent.rules.store 0x0000 00:00:00.15 000 35
+RuleSelection model.env.agent.rules.selector 0x0000 00:00:00.16 000 36
+    Agent selected an action rule.
+    Here is the selection vector:
+        NumDict 'd:rules:?' c=0.0
+            d:rules:dim_match_true   1.0000
+    Here is the corresponding activation vector:
+        NumDict 'd:rules:?' c=0.0
+            d:rules:dim_match_true                   0.3825
+            d:rules:val_match_found_shape_circle     0.3564
+            d:rules:dim_match_found_shape_circle     0.3561
+            d:rules:val_match_found_color_green      0.3554
+            d:rules:dim_match_found_color_green      0.3547
+            d:rules:val_match_false_match_by_dim     0.2770
+            d:rules:dim_match_false_match            0.2759
+            d:rules:val_match_false_color_green      0.2190
+            d:rules:dim_match_found_match_by_val     0.2175
+            d:rules:val_match_false_shape_square     0.2172
+            Omitted 55 additional entries.
+RuleSignaling model.env.agent.rules 0x0000 00:00:00.16 000 37
+RHSPropagation model.env.agent.rules.store 0x0000 00:00:00.16 000 38
+Stop model.env.agent.rules 0x0000 00:00:00.17 000 39
+AccumulatorUpdate model.env.agent.ctx 0x0000 00:00:00.17 000 40
+TopDown model.env.agent.rhs 0x0000 00:00:00.18 000 41
+PolytomousSelection model.env.agent.action 0x0000 00:00:00.18 000 42
+    Agent selected an action.
+    Here is the selection vector:
+        NumDict '(b,d):(main,eval):(wm,?)' c=0.0
+            (b,d):(main,eval):(wm,true)   1.0000
+    Here is the corresponding activation vector:
+        NumDict '(b,d):(main,eval):(wm,?)' c=0.0
+            (b,d):(main,eval):(wm,true)    1.0009
+            (b,d):(main,eval):(wm,false)   0.0010
+            (b,d):(main,eval):(wm,_)       0.0003
+Poll model.env.agent.dispatch 0x0000 00:00:00.19 000 43
+Transition model.env.agent 0x0000 00:00:00.19 000 44
+    model.env.agent -> AgentStatus.CLEANUP.
+AccumulatorReset model.env.agent.ctx 0x0000 00:00:00.19 000 45
+Transition model.env.agent 0x0000 00:00:00.19 000 46
+    model.env.agent -> Status.FREE.
+Stop model.env.agent 0x0000 00:00:00.20 000 47
+Transition model.env 0x0000 00:00:00.20 000 48
+    model.env -> Status.FREE.
+Transition model.env 0x0000 00:00:00.20 000 49
+    model.env -> TaskStatus.ACTIVE.
+Input model.env.agent.src 0x0000 00:00:00.20 000 50
+    Presenting the following input state.
+    NumDict '(b,d):(main,?):(?,?)' c=0.0
+        (b,d):(main,match):(gs,by_dim)   1.0000
+        (b,d):(main,shape):(gs,circle)   1.0000
+        (b,d):(main,shape):(gs,square)   1.0000
+        (b,d):(main,color):(gs,green)    1.0000
+        (b,d):(main,shape):(wm,circle)   1.0000
+Start model.env.agent 0x0000 00:00:00.21 000 51
+Transition model.env.agent 0x0000 00:00:00.23 000 52
+    model.env.agent -> AgentStatus.ACTIVE.
+PoolPropagation model.env.agent.pool 0x0000 00:00:00.24 000 53
+BottomUp model.env.agent.lhs 0x0000 00:00:00.25 000 54
+Start model.env.agent.rules 0x0000 00:00:00.25 000 55
+LHSPropagation model.env.agent.rules.store 0x0000 00:00:00.25 000 56
+RuleSelection model.env.agent.rules.selector 0x0000 00:00:00.26 000 57
+    Agent selected an action rule.
+    Here is the selection vector:
+        NumDict 'd:rules:?' c=0.0
+            d:rules:dim_match_found_shape_circle   1.0000
+    Here is the corresponding activation vector:
+        NumDict 'd:rules:?' c=0.0
+            d:rules:dim_match_found_shape_circle     0.5336
+            d:rules:dim_match_false_shape            0.4338
+            d:rules:dim_match_false_color            0.4323
+            d:rules:dim_match_true                   0.3805
+            d:rules:dim_match_found_color_green      0.3561
+            d:rules:val_match_found_shape_circle     0.3559
+            d:rules:dim_match_found_shape_square     0.3554
+            d:rules:val_match_false_match_by_dim     0.2771
+            d:rules:dim_match_false_match            0.2770
+            d:rules:dim_match_false_eval             0.2188
+            Omitted 55 additional entries.
+RuleSignaling model.env.agent.rules 0x0000 00:00:00.26 000 58
+RHSPropagation model.env.agent.rules.store 0x0000 00:00:00.26 000 59
+Stop model.env.agent.rules 0x0000 00:00:00.26 000 60
+AccumulatorUpdate model.env.agent.ctx 0x0000 00:00:00.26 000 61
+TopDown model.env.agent.rhs 0x0000 00:00:00.27 000 62
+PolytomousSelection model.env.agent.action 0x0000 00:00:00.27 000 63
+    Agent selected an action.
+    Here is the selection vector:
+        NumDict '(b,d):(main,eval):(wm,?)' c=0.0
+            (b,d):(main,eval):(wm,_)   1.0000
+    Here is the corresponding activation vector:
+        NumDict '(b,d):(main,eval):(wm,?)' c=0.0
+            (b,d):(main,eval):(wm,_)       0.9995
+            (b,d):(main,eval):(wm,true)  - 0.0014
+            (b,d):(main,eval):(wm,false) - 0.0021
+Poll model.env.agent.dispatch 0x0000 00:00:00.28 000 64
+Transition model.env.agent 0x0000 00:00:00.30 000 65
+    model.env.agent -> AgentStatus.ACTIVE.
+PoolPropagation model.env.agent.pool 0x0000 00:00:00.30 000 66
+BottomUp model.env.agent.lhs 0x0000 00:00:00.31 000 67
+Start model.env.agent.rules 0x0000 00:00:00.31 000 68
+LHSPropagation model.env.agent.rules.store 0x0000 00:00:00.34 000 69
+RuleSelection model.env.agent.rules.selector 0x0000 00:00:00.38 000 70
+    Agent selected an action rule.
+    Here is the selection vector:
+        NumDict 'd:rules:?' c=0.0
+            d:rules:dim_match_false_color   1.0000
+    Here is the corresponding activation vector:
+        NumDict 'd:rules:?' c=0.0
+            d:rules:dim_match_false_color            0.4349
+            d:rules:dim_match_true                   0.3811
+            d:rules:val_match_found_shape_circle     0.3567
+            d:rules:dim_match_found_shape_circle     0.3551
+            d:rules:dim_match_found_color_green      0.3549
+            d:rules:val_match_false_match_by_dim     0.2759
+            d:rules:dim_match_false_match            0.2754
+            d:rules:dim_match_found_match_by_val     0.2178
+            d:rules:val_match_found_match_by_dim     0.2173
+            d:rules:val_match_false_shape_square     0.2172
+            Omitted 55 additional entries.
+RuleSignaling model.env.agent.rules 0x0000 00:00:00.38 000 71
+RHSPropagation model.env.agent.rules.store 0x0000 00:00:00.39 000 72
+Stop model.env.agent.rules 0x0000 00:00:00.39 000 73
+AccumulatorUpdate model.env.agent.ctx 0x0000 00:00:00.40 000 74
+TopDown model.env.agent.rhs 0x0000 00:00:00.40 000 75
+PolytomousSelection model.env.agent.action 0x0000 00:00:00.40 000 76
+    Agent selected an action.
+    Here is the selection vector:
+        NumDict '(b,d):(main,eval):(wm,?)' c=0.0
+            (b,d):(main,eval):(wm,false)   1.0000
+    Here is the corresponding activation vector:
+        NumDict '(b,d):(main,eval):(wm,?)' c=0.0
+            (b,d):(main,eval):(wm,false)   0.9984
+            (b,d):(main,eval):(wm,true)  - 0.0011
+            (b,d):(main,eval):(wm,_)     - 0.0015
+Poll model.env.agent.dispatch 0x0000 00:00:00.41 000 77
+Transition model.env.agent 0x0000 00:00:00.42 000 78
+    model.env.agent -> AgentStatus.CLEANUP.
+AccumulatorReset model.env.agent.ctx 0x0000 00:00:00.43 000 79
+Transition model.env.agent 0x0000 00:00:00.44 000 80
+    model.env.agent -> Status.FREE.
+Stop model.env.agent 0x0000 00:00:00.44 000 81
+Transition model.env 0x0000 00:00:00.45 000 82
+    model.env -> Status.FREE.
+Transition model.env 0x0000 00:00:00.45 000 83
+    model.env -> TaskStatus.ACTIVE.
+Input model.env.agent.src 0x0000 00:00:00.46 000 84
+    Presenting the following input state.
+    NumDict '(b,d):(main,?):(?,?)' c=0.0
+        (b,d):(main,match):(gs,by_val)   1.0000
+        (b,d):(main,shape):(gs,circle)   1.0000
+        (b,d):(main,shape):(gs,square)   1.0000
+        (b,d):(main,shape):(wm,circle)   1.0000
+        (b,d):(main,shape):(wm,square)   1.0000
+Start model.env.agent 0x0000 00:00:00.46 000 85
+Transition model.env.agent 0x0000 00:00:00.46 000 86
+    model.env.agent -> AgentStatus.ACTIVE.
+PoolPropagation model.env.agent.pool 0x0000 00:00:00.47 000 87
+BottomUp model.env.agent.lhs 0x0000 00:00:00.48 000 88
+Start model.env.agent.rules 0x0000 00:00:00.48 000 89
+LHSPropagation model.env.agent.rules.store 0x0000 00:00:00.48 000 90
+RuleSelection model.env.agent.rules.selector 0x0000 00:00:00.49 000 91
+    Agent selected an action rule.
+    Here is the selection vector:
+        NumDict 'd:rules:?' c=0.0
+            d:rules:val_match_found_shape_square   1.0000
+    Here is the corresponding activation vector:
+        NumDict 'd:rules:?' c=0.0
+            d:rules:val_match_found_shape_square     0.5345
+            d:rules:val_match_found_shape_circle     0.5343
+            d:rules:val_match_false_shape_square     0.4330
+            d:rules:val_match_false_shape_circle     0.4318
+            d:rules:val_match_true                   0.3813
+            d:rules:dim_match_found_shape_circle     0.3576
+            d:rules:dim_match_found_shape_square     0.3550
+            d:rules:val_match_false_match_by_val     0.2770
+            d:rules:val_match_false_match__          0.2770
+            d:rules:dim_match_false_match            0.2759
+            Omitted 55 additional entries.
+RuleSignaling model.env.agent.rules 0x0000 00:00:00.49 000 92
+RHSPropagation model.env.agent.rules.store 0x0000 00:00:00.49 000 93
+Stop model.env.agent.rules 0x0000 00:00:00.50 000 94
+AccumulatorUpdate model.env.agent.ctx 0x0000 00:00:00.51 000 95
+TopDown model.env.agent.rhs 0x0000 00:00:00.51 000 96
+PolytomousSelection model.env.agent.action 0x0000 00:00:00.52 000 97
+    Agent selected an action.
+    Here is the selection vector:
+        NumDict '(b,d):(main,eval):(wm,?)' c=0.0
+            (b,d):(main,eval):(wm,_)   1.0000
+    Here is the corresponding activation vector:
+        NumDict '(b,d):(main,eval):(wm,?)' c=0.0
+            (b,d):(main,eval):(wm,_)       0.9998
+            (b,d):(main,eval):(wm,false)   0.0007
+            (b,d):(main,eval):(wm,true)  - 0.0003
+Poll model.env.agent.dispatch 0x0000 00:00:00.53 000 98
+Transition model.env.agent 0x0000 00:00:00.54 000 99
+    model.env.agent -> AgentStatus.ACTIVE.
+PoolPropagation model.env.agent.pool 0x0000 00:00:00.55 000 100
+BottomUp model.env.agent.lhs 0x0000 00:00:00.55 000 101
+Start model.env.agent.rules 0x0000 00:00:00.56 000 102
+LHSPropagation model.env.agent.rules.store 0x0000 00:00:00.56 000 103
+RuleSelection model.env.agent.rules.selector 0x0000 00:00:00.58 000 104
+    Agent selected an action rule.
+    Here is the selection vector:
+        NumDict 'd:rules:?' c=0.0
+            d:rules:val_match_found_shape_circle   1.0000
+    Here is the corresponding activation vector:
+        NumDict 'd:rules:?' c=0.0
+            d:rules:val_match_found_shape_circle     0.5343
+            d:rules:val_match_false_shape_circle     0.4330
+            d:rules:val_match_true                   0.3808
+            d:rules:dim_match_found_shape_square     0.3574
+            d:rules:val_match_found_shape_square     0.3557
+            d:rules:dim_match_found_shape_circle     0.3550
+            d:rules:dim_match_false_match            0.2770
+            d:rules:val_match_false_match_by_dim     0.2764
+            d:rules:val_match_false_match__          0.2755
+            d:rules:val_match_false_match_by_val     0.2751
+            Omitted 55 additional entries.
+RuleSignaling model.env.agent.rules 0x0000 00:00:00.58 000 105
+RHSPropagation model.env.agent.rules.store 0x0000 00:00:00.59 000 106
+Stop model.env.agent.rules 0x0000 00:00:00.59 000 107
+AccumulatorUpdate model.env.agent.ctx 0x0000 00:00:00.59 000 108
+TopDown model.env.agent.rhs 0x0000 00:00:00.59 000 109
+PolytomousSelection model.env.agent.action 0x0000 00:00:00.60 000 110
+    Agent selected an action.
+    Here is the selection vector:
+        NumDict '(b,d):(main,eval):(wm,?)' c=0.0
+            (b,d):(main,eval):(wm,_)   1.0000
+    Here is the corresponding activation vector:
+        NumDict '(b,d):(main,eval):(wm,?)' c=0.0
+            (b,d):(main,eval):(wm,_)       1.0017
+            (b,d):(main,eval):(wm,false)   0.0003
+            (b,d):(main,eval):(wm,true)  - 0.0002
+Poll model.env.agent.dispatch 0x0000 00:00:00.60 000 111
+Transition model.env.agent 0x0000 00:00:00.61 000 112
+    model.env.agent -> AgentStatus.ACTIVE.
+PoolPropagation model.env.agent.pool 0x0000 00:00:00.61 000 113
+BottomUp model.env.agent.lhs 0x0000 00:00:00.62 000 114
+Start model.env.agent.rules 0x0000 00:00:00.62 000 115
+LHSPropagation model.env.agent.rules.store 0x0000 00:00:00.62 000 116
+RuleSelection model.env.agent.rules.selector 0x0000 00:00:00.63 000 117
+    Agent selected an action rule.
+    Here is the selection vector:
+        NumDict 'd:rules:?' c=0.0
+            d:rules:val_match_true   1.0000
+    Here is the corresponding activation vector:
+        NumDict 'd:rules:?' c=0.0
+            d:rules:val_match_true                   0.3814
+            d:rules:val_match_found_shape_circle     0.3573
+            d:rules:val_match_found_shape_square     0.3558
+            d:rules:dim_match_found_shape_circle     0.3556
+            d:rules:dim_match_found_shape_square     0.3553
+            d:rules:val_match_false_match__          0.2780
+            d:rules:dim_match_false_match            0.2770
+            d:rules:val_match_false_match_by_dim     0.2762
+            d:rules:val_match_false_match_by_val     0.2760
+            d:rules:val_match_false_eval__           0.2185
+            Omitted 55 additional entries.
+RuleSignaling model.env.agent.rules 0x0000 00:00:00.63 000 118
+RHSPropagation model.env.agent.rules.store 0x0000 00:00:00.63 000 119
+Stop model.env.agent.rules 0x0000 00:00:00.64 000 120
+AccumulatorUpdate model.env.agent.ctx 0x0000 00:00:00.64 000 121
+TopDown model.env.agent.rhs 0x0000 00:00:00.65 000 122
+PolytomousSelection model.env.agent.action 0x0000 00:00:00.65 000 123
+    Agent selected an action.
+    Here is the selection vector:
+        NumDict '(b,d):(main,eval):(wm,?)' c=0.0
+            (b,d):(main,eval):(wm,true)   1.0000
+    Here is the corresponding activation vector:
+        NumDict '(b,d):(main,eval):(wm,?)' c=0.0
+            (b,d):(main,eval):(wm,true)    1.0003
+            (b,d):(main,eval):(wm,false) - 0.0004
+            (b,d):(main,eval):(wm,_)     - 0.0008
+Poll model.env.agent.dispatch 0x0000 00:00:00.65 000 124
+Transition model.env.agent 0x0000 00:00:00.65 000 125
+    model.env.agent -> AgentStatus.CLEANUP.
+AccumulatorReset model.env.agent.ctx 0x0000 00:00:00.66 000 126
+Transition model.env.agent 0x0000 00:00:00.66 000 127
+    model.env.agent -> Status.FREE.
+Stop model.env.agent 0x0000 00:00:00.67 000 128
+Transition model.env 0x0000 00:00:00.67 000 129
+    model.env -> Status.FREE.
+Transition model.env 0x0000 00:00:00.67 000 130
+    model.env -> TaskStatus.ACTIVE.
+Input model.env.agent.src 0x0000 00:00:00.68 000 131
+    Presenting the following input state.
+    NumDict '(b,d):(main,?):(?,?)' c=0.0
+        (b,d):(main,match):(gs,by_val)   1.0000
+        (b,d):(main,shape):(gs,circle)   1.0000
+        (b,d):(main,shape):(gs,square)   1.0000
+        (b,d):(main,shape):(wm,circle)   1.0000
+Start model.env.agent 0x0000 00:00:00.69 000 132
+Transition model.env.agent 0x0000 00:00:00.70 000 133
+    model.env.agent -> AgentStatus.ACTIVE.
+PoolPropagation model.env.agent.pool 0x0000 00:00:00.70 000 134
+BottomUp model.env.agent.lhs 0x0000 00:00:00.70 000 135
+Start model.env.agent.rules 0x0000 00:00:00.70 000 136
+LHSPropagation model.env.agent.rules.store 0x0000 00:00:00.71 000 137
+RuleSelection model.env.agent.rules.selector 0x0000 00:00:00.75 000 138
+    Agent selected an action rule.
+    Here is the selection vector:
+        NumDict 'd:rules:?' c=0.0
+            d:rules:val_match_found_shape_circle   1.0000
+    Here is the corresponding activation vector:
+        NumDict 'd:rules:?' c=0.0
+            d:rules:val_match_found_shape_circle     0.5347
+            d:rules:val_match_false_shape_circle     0.4329
+            d:rules:val_match_false_shape_square     0.4321
+            d:rules:val_match_true                   0.3830
+            d:rules:dim_match_found_shape_circle     0.3562
+            d:rules:val_match_found_shape_square     0.3547
+            d:rules:val_match_false_match_by_dim     0.2780
+            d:rules:dim_match_false_match            0.2767
+            d:rules:val_match_false_match__          0.2761
+            d:rules:val_match_false_match_by_val     0.2743
+            Omitted 55 additional entries.
+RuleSignaling model.env.agent.rules 0x0000 00:00:00.75 000 139
+RHSPropagation model.env.agent.rules.store 0x0000 00:00:00.75 000 140
+Stop model.env.agent.rules 0x0000 00:00:00.76 000 141
+AccumulatorUpdate model.env.agent.ctx 0x0000 00:00:00.76 000 142
+TopDown model.env.agent.rhs 0x0000 00:00:00.76 000 143
+PolytomousSelection model.env.agent.action 0x0000 00:00:00.77 000 144
+    Agent selected an action.
+    Here is the selection vector:
+        NumDict '(b,d):(main,eval):(wm,?)' c=0.0
+            (b,d):(main,eval):(wm,_)   1.0000
+    Here is the corresponding activation vector:
+        NumDict '(b,d):(main,eval):(wm,?)' c=0.0
+            (b,d):(main,eval):(wm,_)       1.0000
+            (b,d):(main,eval):(wm,false)   0.0020
+            (b,d):(main,eval):(wm,true)    0.0002
+Poll model.env.agent.dispatch 0x0000 00:00:00.78 000 145
+Transition model.env.agent 0x0000 00:00:00.78 000 146
+    model.env.agent -> AgentStatus.ACTIVE.
+PoolPropagation model.env.agent.pool 0x0000 00:00:00.79 000 147
+BottomUp model.env.agent.lhs 0x0000 00:00:00.79 000 148
+Start model.env.agent.rules 0x0000 00:00:00.79 000 149
+LHSPropagation model.env.agent.rules.store 0x0000 00:00:00.79 000 150
+RuleSelection model.env.agent.rules.selector 0x0000 00:00:00.84 000 151
+    Agent selected an action rule.
+    Here is the selection vector:
+        NumDict 'd:rules:?' c=0.0
+            d:rules:val_match_false_shape_square   1.0000
+    Here is the corresponding activation vector:
+        NumDict 'd:rules:?' c=0.0
+            d:rules:val_match_false_shape_square     0.4328
+            d:rules:val_match_true                   0.3807
+            d:rules:val_match_found_shape_square     0.3574
+            d:rules:val_match_found_shape_circle     0.3567
+            d:rules:dim_match_found_shape_circle     0.3538
+            d:rules:val_match_false_match_by_val     0.2795
+            d:rules:dim_match_false_match            0.2773
+            d:rules:val_match_false_match__          0.2764
+            d:rules:val_match_false_match_by_dim     0.2759
+            d:rules:val_match_found_match_by_dim     0.2186
+            Omitted 55 additional entries.
+RuleSignaling model.env.agent.rules 0x0000 00:00:00.85 000 152
+RHSPropagation model.env.agent.rules.store 0x0000 00:00:00.85 000 153
+Stop model.env.agent.rules 0x0000 00:00:00.86 000 154
+AccumulatorUpdate model.env.agent.ctx 0x0000 00:00:00.86 000 155
+TopDown model.env.agent.rhs 0x0000 00:00:00.86 000 156
+PolytomousSelection model.env.agent.action 0x0000 00:00:00.87 000 157
+    Agent selected an action.
+    Here is the selection vector:
+        NumDict '(b,d):(main,eval):(wm,?)' c=0.0
+            (b,d):(main,eval):(wm,false)   1.0000
+    Here is the corresponding activation vector:
+        NumDict '(b,d):(main,eval):(wm,?)' c=0.0
+            (b,d):(main,eval):(wm,false)   1.0006
+            (b,d):(main,eval):(wm,true)    0.0003
+            (b,d):(main,eval):(wm,_)     - 0.0013
+Poll model.env.agent.dispatch 0x0000 00:00:00.87 000 158
+Transition model.env.agent 0x0000 00:00:00.88 000 159
+    model.env.agent -> AgentStatus.CLEANUP.
+AccumulatorReset model.env.agent.ctx 0x0000 00:00:00.88 000 160
+Transition model.env.agent 0x0000 00:00:00.89 000 161
+    model.env.agent -> Status.FREE.
+Stop model.env.agent 0x0000 00:00:00.89 000 162
+Transition model.env 0x0000 00:00:00.90 000 163
+    model.env -> Status.FREE.
+Stop model.env 0x0000 00:00:00.90 000 164
+Stop model 0x0000 00:00:00.91 000 165
+    Simulation complete.
