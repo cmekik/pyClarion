@@ -494,7 +494,6 @@ class Model(Process[KeySpace]):
 
 
 def main() -> None:
-    """Initialize a choice model instance and run it on a small item set."""
     ks = KeySpace()
     ks.p.retrieval.sd.init_val = 1e-1
     ks.p.retrieval.offset.init_val = .2

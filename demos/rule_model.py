@@ -5,7 +5,8 @@ To be studied after `similarity_model.py`.
 
 This demo showcases pyClarion's symbolic rule authoring and processing 
 capabilities. The model runs dimension- and value-oriented match queries, where 
-data in WM is matched to targets in a goal structure (GS). 
+data in WM is matched to targets in a goal structure (GS). In this particular 
+case, the relevant matches quantify over shape and color values.
 
 PyClarion can represent symbolic rules with up to one variable. Under the 
 hood, rules are compiled into localist networks linking feature, chunk, and 
@@ -433,7 +434,6 @@ class Model(Process[KeySpace]):
 
 
 def main() -> None:
-    """Initialize a choice model instance and run it on a small item set."""
     ks = KeySpace()
     ks.p.rules.sd.init_val = 1e-3
     ks.p.action.sd.init_val = 1e-3
