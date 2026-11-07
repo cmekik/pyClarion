@@ -489,8 +489,8 @@ class Model(Process[KeySpace]):
             indent(sample, "    ")])
         return indent(message, self.prefix * level)
 
-    def stop_report(self, event: Event[Stop], level: int = 0) -> str:
-        return indent("Simulation complete", self.prefix * level)
+    def stop_report(self, event: Event[Stop[Self]], level: int = 0) -> str:
+        return indent("Simulation complete.", self.prefix * level)
 
 
 def main() -> None:
