@@ -133,7 +133,7 @@ class TaskEnvironment(Process[KeySpace]):
             case Status.FREE:
                 self.resolve_free(event)
             case TaskStatus.ACTIVE:
-                self.resolve_item(event)
+                self.resolve_active(event)
             case _:
                 raise ValueError(f"Unexpected event {event}")
 
@@ -153,7 +153,7 @@ class TaskEnvironment(Process[KeySpace]):
             action = Stop(self)
             self.system.schedule(action)
 
-    def resolve_item(self, event: Event) -> None:
+    def resolve_active(self, event: Event) -> None:
         match event.action:
             case Transition(p, TaskStatus.ACTIVE) if p is self:
                 item = self.items[self.item]

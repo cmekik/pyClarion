@@ -5,52 +5,52 @@ Start model 0x0000 00:00:00.00 000 0
     a response is received. Responses are generated stochastically from
     option activations.
 Start model.env 0x0000 00:00:00.00 000 1
-Transition model.env 0x0000 00:00:00.01 000 2
+Transition model.env 0x0000 00:00:00.00 000 2
     model.env -> TaskStatus.ACTIVE.
-Input model.env.agent.source 0x0000 00:00:00.02 000 3
+Input model.env.agent.source 0x0000 00:00:00.00 000 3
     Presenting the following input state.
     NumDict 'd:options:?' c=0.0
         d:options:a - 1.0000
         d:options:b   0.7000
         d:options:c   1.0000
         d:options:d - 0.2000
-Retrieval model.env.agent.choice 0x0000 00:00:00.84 000 4
+Retrieval model.env.agent.choice 0x0000 00:00:00.93 000 4
     Agent selected a response.
     Here is the selection vector:
         NumDict 'd:options:?' c=0.0
             d:options:c   1.0000
     Here is the corresponding activation vector:
         NumDict 'd:options:?' c=0.0
-            d:options:c   1.1739
-            d:options:b   0.6063
-            d:options:_   0.1699
-            d:options:d - 0.2176
-            d:options:a - 0.9265
-Transition model.env 0x0000 00:00:00.86 000 5
+            d:options:c   1.0112
+            d:options:b   0.7562
+            d:options:_   0.1720
+            d:options:d - 0.0707
+            d:options:a - 1.0410
+Transition model.env 0x0000 00:00:00.93 000 5
     model.env -> Status.FREE.
-Transition model.env 0x0000 00:00:00.86 000 6
+Transition model.env 0x0000 00:00:00.94 000 6
     model.env -> TaskStatus.ACTIVE.
-Input model.env.agent.source 0x0000 00:00:00.87 000 7
+Input model.env.agent.source 0x0000 00:00:00.94 000 7
     Presenting the following input state.
     NumDict 'd:options:?' c=0.0
         d:options:a - 0.6000
         d:options:b - 0.5000
         d:options:c - 0.3000
         d:options:d   0.3000
-Retrieval model.env.agent.choice 0x0000 00:00:02.49 000 8
+Retrieval model.env.agent.choice 0x0000 00:00:02.82 000 8
     Agent selected a response.
     Here is the selection vector:
         NumDict 'd:options:?' c=0.0
             d:options:d   1.0000
     Here is the corresponding activation vector:
         NumDict 'd:options:?' c=0.0
-            d:options:d   0.3407
-            d:options:_ - 0.1386
-            d:options:c - 0.1970
-            d:options:b - 0.4825
-            d:options:a - 0.5303
-Transition model.env 0x0000 00:00:02.49 000 9
+            d:options:d   0.1767
+            d:options:_   0.0968
+            d:options:c - 0.2150
+            d:options:b - 0.5611
+            d:options:a - 0.5712
+Transition model.env 0x0000 00:00:02.83 000 9
     model.env -> Status.FREE.
-Stop model.env 0x0000 00:00:02.50 000 10
-Stop model 0x0000 00:00:02.51 000 11
+Stop model.env 0x0000 00:00:02.83 000 10
+Stop model 0x0000 00:00:02.85 000 11
     Simulation complete
